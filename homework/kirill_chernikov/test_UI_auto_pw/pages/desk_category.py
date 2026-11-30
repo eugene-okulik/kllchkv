@@ -134,7 +134,7 @@ class DeskCategory(BasePage):
 
     def assert_price_less(self, target_price, prices: list):
         if not prices:
-            raise ValueError(f"Data collection cannot be empty.")
+            raise ValueError("Data collection cannot be empty.")
 
         for price in prices:
             assert price < target_price, f'price={price}, target_price={target_price}'
