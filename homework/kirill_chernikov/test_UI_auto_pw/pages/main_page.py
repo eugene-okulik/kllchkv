@@ -23,8 +23,8 @@ class MainPage(BasePage):
         quantity_elements = self.find_all(my_cart_quantity_element)
 
         expect(
-            quantity_elements[0], "SETUP BEFORE TEST:"
-                              "Expect to have > 0 products in the cart"
+            quantity_elements[0],
+            "SETUP BEFORE TEST: Expect to have > 0 products in the cart"
         ).not_to_have_text('0')
 
         print('Successfully added first product to cart')

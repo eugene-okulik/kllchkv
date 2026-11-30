@@ -119,7 +119,7 @@ class DeskCategory(BasePage):
     def get_product_card_processed_prices(self):
         prices = self.find_all(product_cards_prices)
         assert len(prices) > 0, "couldn't find any product card prices"
-        return [float(price.text_content().replace(',','')) for price in prices]
+        return [float(price.text_content().replace(',', '')) for price in prices]
 
     def assert_len(self, data, expected_len):
         assert len(data) == expected_len, (f"Data length does not match expected length. "
@@ -127,7 +127,7 @@ class DeskCategory(BasePage):
 
     def assert_elements_text(self, expected_text, collection: list):
         if not collection:
-            raise ValueError(f"Data collection cannot be empty")
+            raise ValueError("Data collection cannot be empty")
 
         for element in collection:
             expect(element).to_contain_text(expected_text)

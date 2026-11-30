@@ -29,6 +29,3 @@ class Cart(BasePage):
 
         with self.page.expect_event("load"):
             amount_input.press('Enter')
-
-    # def reload_to_empty_cart(self):
-    #     self.page.reload()
