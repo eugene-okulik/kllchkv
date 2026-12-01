@@ -13,6 +13,7 @@ class BasePage:
     def open_page(self):
         if self.page_path:
             self.page.goto(f'{self.base_url}{self.page_path}', timeout=60_000)
+            self.wait_until_window_is_ready()
         else:
             raise ValueError('Required "page_path" parameter is missing')
 

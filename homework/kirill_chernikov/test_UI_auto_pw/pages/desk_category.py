@@ -138,3 +138,8 @@ class DeskCategory(BasePage):
 
         for price in prices:
             assert price < target_price, f'price={price}, target_price={target_price}'
+
+    def execute_search(self, text):
+        search = self.find(search_input)
+        search.fill(text)
+        search.press('Enter')
