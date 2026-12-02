@@ -1,3 +1,6 @@
+import random
+
+
 def test_steel_checkbox(desk_category_page):
     # тест нажимает чекбокс и убеждается, что после фильтрации остался 1 элемент
     desk_category_page.open_page()
@@ -14,7 +17,7 @@ def test_search_input(desk_category_page):
     desk_category_page.open_page()
     search_word = "Desk"
 
-    desk_category_page.execute_search("Desk")
+    desk_category_page.execute_search(search_word)
     product_cards = desk_category_page.find_all_product_cards()
 
     desk_category_page.assert_elements_text(search_word, product_cards)
@@ -22,7 +25,7 @@ def test_search_input(desk_category_page):
 
 def test_drag_price_thumb(desk_category_page):
     desk_category_page.open_page()
-    target_price = 2000.00
+    target_price = random.randint(1000, 3000)
 
     desk_category_page.drag_right_thumb(target_price=target_price)
 
